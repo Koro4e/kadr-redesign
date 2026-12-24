@@ -182,17 +182,19 @@ button:disabled {
   color: var(--fg-3);
   font-weight: 500;
 }
+/* Дисплейная типографика — тонкая (Manrope 300), как в Apple TV / киноафише.
+   Жирный 800 на 72px читался как дашборд, а не как кино. */
 .display {
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
   text-wrap: balance;
 }
 .h-section {
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-size: clamp(20px, 1.55vw, 24px);
 }
 .btn {
   display: inline-flex;
@@ -202,7 +204,7 @@ button:disabled {
   height: 46px;
   padding: 0 20px;
   border-radius: var(--radius-ctl);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14.5px;
   letter-spacing: -0.005em;
   border: 1px solid transparent;
@@ -217,12 +219,14 @@ button:disabled {
 .btn:active:not(:disabled) {
   transform: scale(0.97);
 }
+/* Главный CTA — белый (как Play в Apple TV). Акцент (лайм) оставлен для фокуса,
+   прогресса и активного состояния навигации, а не разлит по всем кнопкам. */
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-fg);
+  background: #f4f5f7;
+  color: #0a0c0f;
 }
 .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.08);
+  background: #ffffff;
 }
 .btn-soft {
   background: rgba(255, 255, 255, 0.1);
@@ -280,12 +284,13 @@ button:disabled {
   color: var(--fg);
   border-color: var(--line-2);
 }
+/* Выбранный чип — нейтральная белая пилюля, а не кислотная заливка. */
 .chip[aria-pressed="true"],
 .chip[aria-selected="true"],
 .chip.is-on {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-fg);
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
 }
 .tag {
   display: inline-flex;
@@ -392,6 +397,64 @@ input[type="range"].rng::-moz-range-thumb {
   border: 0;
   border-radius: 999px;
   background: #fff;
+}
+
+/* ───────── ГЕРОЙ ───────── */
+.hero-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: #f4f5f7;
+  color: #0a0c0f;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  transition: transform 0.18s var(--ease), background 0.18s;
+}
+.hero-play:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+.hero-play:active {
+  transform: scale(0.97);
+}
+.hero-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 54px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background 0.18s, border-color 0.18s, transform 0.18s var(--ease);
+}
+.hero-more:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+.hero-save {
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 999px !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+.hero-save:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+/* активный индикатор в переключателе героя — белый, а не кислотный */
+.hero-dot {
+  background: var(--accent);
 }
 
 /* ───────── АНИМАЦИИ ───────── */

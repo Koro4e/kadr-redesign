@@ -11,12 +11,13 @@ export function RailItem({
   size?: "poster" | "wide" | "rank";
   children: ReactNode;
 }) {
+  // Все постерные карточки — строго одной ширины (сетка не «пляшет»); топ — чуть крупнее.
   const w =
     size === "poster"
-      ? "w-[clamp(138px,42vw,196px)] md:w-[clamp(150px,12.4vw,204px)]"
+      ? "w-[clamp(138px,42vw,196px)] md:w-[clamp(150px,11.4vw,188px)]"
       : size === "wide"
-        ? "w-[clamp(250px,78vw,380px)] md:w-[clamp(290px,24vw,390px)]"
-        : "";
+        ? "w-[clamp(250px,78vw,380px)] md:w-[clamp(290px,23vw,372px)]"
+        : "w-[212px]";
   return <div className={`shrink-0 snap-start ${w}`}>{children}</div>;
 }
 
@@ -64,10 +65,10 @@ export default function Rail({
   const id = `rail-${title.replace(/\s+/g, "-")}`;
 
   return (
-    <section aria-labelledby={id} className={`mt-12 ${className}`}>
+    <section aria-labelledby={id} className={`mt-14 ${className}`}>
       <div className="mb-5 flex items-end justify-between gap-4">
         <div className="min-w-0">
-          {kicker && <p className="kicker mb-1.5">{kicker}</p>}
+          {kicker && <p className="kicker mb-2">{kicker}</p>}
           <h2 id={id} className="h-section truncate">
             {title}
           </h2>

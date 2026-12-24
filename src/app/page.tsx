@@ -19,8 +19,11 @@ export default async function HomePage() {
   const eps = await getEpisodesByIds(unfinished.map((p) => p.episodeId).filter(Boolean));
   const epById = new Map(eps.map((e) => [e.id, e]));
 
-  const heroItems: HeroItem[] = titles
-    .filter((t) => t.featured)
+  // Бэкенд не отдаёт «featured» — собираем героя из самых рейтинговых тайтлов с настоящим backdrop'ом.
+  const heroPool = titles
+    .filter((t) => t.backdropUrl && t.rating >= 7)
+    .sort((a, b) => b.rating - a.rating || b.year - a.year);
+  const heroItems: HeroItem[] = heroPool
     .slice(0, 5)
     .map((t) => {
       const p = unfinished.find((u) => u.titleId === t.id) ?? null;

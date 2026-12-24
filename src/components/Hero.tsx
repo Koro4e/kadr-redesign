@@ -32,48 +32,65 @@ export default function Hero({ items }: { items: HeroItem[] }) {
         if (e.key === "ArrowRight") step(1);
         if (e.key === "ArrowLeft") step(-1);
       }}
-      className="relative isolate -mt-1 min-h-[540px] overflow-hidden rounded-big border border-line bg-surface md:h-[min(72svh,720px)]"
+      className="hero relative isolate -mt-1 min-h-[520px] overflow-hidden rounded-big border border-line bg-surface md:h-[min(70svh,700px)]"
     >
       <div key={t.id} className="anim-art absolute inset-0">
         <Art art={t.art} variant="wide" />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent md:via-black/30" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20" />
+      {/* Плотный левый скрим: текст читается на любом кадре */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/88 via-black/50 to-transparent md:via-black/25" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-black/25" />
+      {/* Тонкая верхняя кромка-блик */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
 
-      <div key={`c${t.id}`} className="anim-up absolute inset-x-0 bottom-0 p-6 pb-24 md:max-w-[820px] md:p-12 md:pb-14">
-        <div className="mb-4 flex flex-wrap items-center gap-2.5">
-          <span className="tag tag-on-art">{t.kind === "movie" ? "Фильм" : "Сериал"}</span>
-          <span className="tag tag-on-art">{t.quality}</span>
-          <span className="tag tag-on-art">{t.age}</span>
-          {t.featured && p && <span className="tag border-accent bg-accent/90 text-accent-fg">Продолжить</span>}
-        </div>
-        <h1 className="display text-[clamp(38px,min(6vw,10.5svh),96px)] text-white">{t.name}</h1>
-        <p className="mt-4 max-w-[560px] text-[clamp(15px,1.3vw,19px)] font-medium italic text-white/80">{t.tagline}</p>
-
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] font-semibold text-white/85">
+      <div key={`c${t.id}`} className="anim-up absolute inset-x-0 bottom-0 p-6 pb-24 md:max-w-[860px] md:p-14 md:pb-16">
+        <p className="mb-3 flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-white/60">
+          <span className="h-px w-7 bg-white/60" />
+          {t.kind === "movie" ? "Фильм" : "Сериал"} · {t.quality}
+        </p>
+        <h1 className="display text-[clamp(40px,min(5.4vw,9.5svh),84px)] text-white">{t.name}</h1>
+        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-white/75">
           <span className="flex items-center gap-1.5">
-            <Star size={15} className="fill-star text-star" /> {t.rating.toFixed(1)}
+            <Star size={13} className="fill-white/80 text-white/80" /> {t.rating.toFixed(1)}
           </span>
+          <span className="text-white/35">/</span>
           <span>{t.year}</span>
-          <span>{t.kind === "series" ? `${t.seasons} сез. · ~${t.runtime} мин` : fmtRuntime(t.runtime)}</span>
-          <span className="text-white/60">{t.genres.join(" · ")}</span>
-        </div>
-
-        <p className="mt-4 line-clamp-3 max-w-[620px] text-[15px] leading-relaxed text-white/75 max-md:hidden [@media(max-height:800px)]:hidden">{t.synopsis}</p>
+          <span className="text-white/35">/</span>
+          <span>
+            {t.kind === "series"
+              ? `${t.seasons} ${t.seasons === 1 ? "сезон" : "сез."}`
+              : fmtRuntime(t.runtime)}
+          </span>
+          {t.genres.length > 0 && (
+            <>
+              <span className="text-white/35">/</span>
+              <span className="normal-case tracking-[0.06em] text-white/70">{t.genres.slice(0, 3).join(" · ")}</span>
+            </>
+          )}
+        </p>
+        {t.synopsis && (
+          <p className="mt-4 line-clamp-2 max-w-[560px] text-[15px] leading-relaxed text-white/70 max-md:hidden">{t.synopsis}</p>
+        )}
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
-          <Link href={watchHref} className="btn btn-primary h-[52px] px-7 text-[15.5px]">
-            <Play size={18} className="fill-current" />
-            {p && ratio(p) < 0.97
-              ? `Продолжить · ${cur.episode ? `С${cur.episode.season}Е${cur.episode.number} · ` : ""}${fmtTime(p.position)}`
-              : "Смотреть"}
+          <Link href={watchHref} className="hero-play">
+            <Play size={20} className="fill-current" />
+            {p && ratio(p) < 0.97 ? "Продолжить" : "Смотреть"}
           </Link>
-          <Link href={`/title/${t.slug}`} className="btn btn-glass h-[52px]">
+          <Link href={`/title/${t.slug}`} className="hero-more">
             <Info size={18} /> Подробнее
           </Link>
-          <SaveButton title={t} className="h-[52px] w-[52px]" />
+          <SaveButton title={t} className="hero-save" />
         </div>
-        {p && ratio(p) < 0.97 && <ProgressBar value={ratio(p)} className="mt-5 max-w-[320px]" />}
+        {p && ratio(p) < 0.97 && (
+          <div className="mt-5 max-w-[280px]">
+            <ProgressBar value={ratio(p)} />
+            <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-white/55">
+              {cur.episode ? `С${cur.episode.season} · Е${cur.episode.number} · ` : ""}
+              {fmtTime(p.position)} из {fmtTime(p.duration)}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Переключатель */}
@@ -87,7 +104,7 @@ export default function Hero({ items }: { items: HeroItem[] }) {
               aria-label={it.title.name}
               onClick={() => setI(idx)}
               className={`group relative h-[66px] w-[118px] overflow-hidden rounded-ctl border-2 transition-all duration-300 ${
-                idx === i ? "border-accent opacity-100" : "border-white/10 opacity-55 hover:opacity-100"
+                idx === i ? "border-white/85 opacity-100" : "border-white/10 opacity-55 hover:opacity-100"
               }`}
             >
               <Art art={it.title.art} variant="wide" />

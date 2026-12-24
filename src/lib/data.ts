@@ -147,11 +147,20 @@ function fallbackArt(id: string): TitleDTO["art"] {
   return { style: ART_STYLES[h % ART_STYLES.length], a: h % 360, b: (h >> 3) % 360, c: (h >> 6) % 360, seed: (h % 997) + 1 };
 }
 
+/** Бэкенд отдаёт жанры в двух регистрах («драма» и «Драма») — сводим к одному каноническому виду. */
+function canonGenre(raw: string): string {
+  const s = raw.trim();
+  if (!s) return "";
+  return s[0].toUpperCase() + s.slice(1);
+}
+
 function toTitle(t: RawTitle): TitleDTO {
-  const genres: string[] = (t.genres ?? [])
-    .map((g) => (typeof g === "string" ? g : loc(g?.name)))
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const genreSet = new Set<string>();
+  for (const g of t.genres ?? []) {
+    const s = canonGenre(typeof g === "string" ? g : loc(g?.name));
+    if (s) genreSet.add(s);
+  }
+  const genres: string[] = [...genreSet];
   const cast: string[] = (t.cast ?? []).map((c) => (typeof c === "string" ? c : c?.name || "")).filter(Boolean);
   const directors = (t.directors ?? []).map((d) => d?.name || "").filter(Boolean);
   const name = loc(t.title) || t.original_title || "Без названия";
@@ -430,9 +439,28 @@ export async function getUpcoming(daysBack = 3, daysAhead = 45): Promise<Calenda
   }
 }
 
+/**
+ * Серии по числовым id (season*1000+number). Используется главной для полки «Продолжить»:
+ * находим тайтлы, у которых прогресс указывает на эти серии, и читаем их эпизоды из бэкенда.
+ */
 export async function getEpisodesByIds(ids: number[]): Promise<EpisodeDTO[]> {
-  const all = await getUpcoming(0, 60);
-  return all.filter((e) => ids.includes(e.id));
+  if (ids.length === 0) return [];
+  const wanted = new Set(ids);
+  const [prog, titles] = await Promise.all([getProgress(), getTitles()]);
+  const byReal = new Map(titles.map((t) => [t.realId, t]));
+  const seriesRefs = new Set<string>();
+  for (const p of prog) {
+    if (p.backendTitleId && p.episodeId && wanted.has(p.episodeId)) {
+      const t = byReal.get(p.backendTitleId);
+      if (t?.kind === "series") seriesRefs.add(t.slug);
+    }
+  }
+  const out: EpisodeDTO[] = [];
+  for (const slug of seriesRefs) {
+    const eps = await getEpisodeRows(slug);
+    for (const e of eps) if (wanted.has(e.id)) out.push(e);
+  }
+  return out;
 }
 
 /** Последняя запись прогресса по каждому тайтлу (список уже отсортирован по дате). */

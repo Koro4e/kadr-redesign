@@ -51,7 +51,7 @@ export function SaveButton({ title, className = "" }: { title: TitleDTO; classNa
 function PlayBadge() {
   return (
     <span className="pointer-events-none absolute inset-0 grid place-items-center opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
-      <span className="grid h-14 w-14 scale-90 place-items-center rounded-full bg-accent text-accent-fg shadow-xl transition-transform duration-200 group-hover:scale-100">
+      <span className="grid h-14 w-14 scale-90 place-items-center rounded-full bg-white text-black shadow-xl transition-transform duration-200 group-hover:scale-100">
         <Play size={22} className="ml-0.5 fill-current" />
       </span>
     </span>
@@ -73,15 +73,15 @@ export function PosterCard({
   return (
     <div className={`group relative ${className}`}>
       <Link href={`/title/${title.slug}`} className="block rounded-card" aria-label={`${title.name}, ${title.year}`}>
-        <div className="relative aspect-[2/3] overflow-hidden rounded-card border border-line bg-surface transition duration-300 ease-[var(--ease)] group-hover:-translate-y-1.5 group-hover:border-line2 group-hover:shadow-[var(--shadow)] group-focus-within:-translate-y-1.5">
+        <div className="relative aspect-[2/3] overflow-hidden rounded-card border border-line bg-surface transition duration-300 ease-[var(--ease)] group-hover:-translate-y-1 group-hover:scale-[1.04] group-hover:border-white/25 group-hover:shadow-[var(--shadow)] group-focus-within:scale-[1.04] group-focus-within:border-white/25">
           <Art art={title.art} variant="poster" />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
-          <span className="absolute left-2.5 top-2.5 flex items-center gap-1 rounded-[calc(var(--r)*0.4)] bg-black/55 px-2 py-1 text-[11.5px] font-extrabold text-white backdrop-blur-md">
-            <Star size={11} className="fill-star text-star" />
+          <span className="absolute left-2.5 top-2.5 flex items-center gap-1 rounded-[calc(var(--r)*0.4)] bg-black/55 px-2 py-1 text-[11.5px] font-semibold text-white backdrop-blur-md">
+            <Star size={11} className="fill-white/80 text-white/80" />
             {title.rating.toFixed(1)}
           </span>
           {badge && (
-            <span className="absolute bottom-2.5 left-2.5 rounded-[calc(var(--r)*0.35)] bg-accent px-2 py-[3px] font-mono text-[10px] font-bold uppercase tracking-wider text-accent-fg">
+            <span className="absolute bottom-2.5 left-2.5 rounded-[calc(var(--r)*0.35)] border border-white/25 bg-black/55 px-2 py-[3px] font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md">
               {badge}
             </span>
           )}
@@ -121,15 +121,15 @@ export function WideCard({
   return (
     <div className="group relative">
       <Link href={href} className="block rounded-card" aria-label={`Продолжить: ${title.name}`}>
-        <div className="relative aspect-video overflow-hidden rounded-card border border-line bg-surface transition duration-300 ease-[var(--ease)] group-hover:-translate-y-1.5 group-hover:border-line2 group-hover:shadow-[var(--shadow)]">
+        <div className="relative aspect-video overflow-hidden rounded-card border border-line bg-surface transition duration-300 ease-[var(--ease)] group-hover:-translate-y-1 group-hover:scale-[1.04] group-hover:border-white/25 group-hover:shadow-[var(--shadow)] group-focus-within:scale-[1.04]">
           <Art art={title.art} variant="wide" shift={episode ? episode.number : 0} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
           <PlayBadge />
           <div className="absolute inset-x-0 bottom-0 p-4">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/70">
-              {episode ? `С${episode.season} · Е${episode.number}` : "Фильм"} · осталось {fmtRuntime(Math.max(1, Math.round(left / 60)))}
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/75">
+              {episode ? `${title.kind === "series" ? "Сериал" : "Фильм"} · С${episode.season} · Е${episode.number}` : "Фильм"} · осталось {fmtRuntime(Math.max(1, Math.round(left / 60)))}
             </p>
-            <h3 className="mt-1 truncate text-[17px] font-extrabold tracking-tight text-white">{title.name}</h3>
+            <h3 className="mt-1 truncate text-[17px] font-bold tracking-tight text-white">{title.name}</h3>
             <p className="truncate text-[12.5px] text-white/70">
               {episode ? episode.name : `${fmtTime(progress.position)} из ${fmtTime(progress.duration)}`}
             </p>
@@ -160,7 +160,7 @@ export function RankCard({ title, rank }: { title: TitleDTO; rank: number }) {
       <span className="numeral -mr-5 mb-1 select-none text-[clamp(96px,9vw,150px)]" aria-hidden="true">
         {rank}
       </span>
-      <span className="relative block aspect-[2/3] w-[clamp(118px,10vw,160px)] shrink-0 overflow-hidden rounded-card border border-line transition duration-300 ease-[var(--ease)] group-hover:-translate-y-1.5 group-hover:shadow-[var(--shadow)]">
+      <span className="relative block aspect-[2/3] w-[clamp(118px,10vw,160px)] shrink-0 overflow-hidden rounded-card border border-line transition duration-300 ease-[var(--ease)] group-hover:-translate-y-1 group-hover:scale-[1.04] group-hover:border-white/25 group-hover:shadow-[var(--shadow)]">
         <Art art={title.art} variant="poster" />
         <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-2.5 pt-8">
           <span className="line-clamp-2 text-[12.5px] font-extrabold leading-tight tracking-tight text-white">{title.name}</span>

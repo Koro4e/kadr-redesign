@@ -75,14 +75,12 @@ export default function Shell({ children }: { children: ReactNode }) {
       </a>
 
       {/* Боковая капсула */}
-      <aside className="group/side fixed bottom-4 left-4 top-4 z-40 hidden w-[72px] flex-col overflow-hidden rounded-big border border-line bg-glass py-4 shadow-[var(--shadow)] backdrop-blur-2xl transition-[width] duration-300 ease-[var(--ease)] focus-within:w-[232px] hover:w-[232px] md:flex">
-        <Link href="/" aria-label="KADR — на главную" className="mx-3 mb-5 flex h-12 items-center gap-3 rounded-ctl px-[9px]">
-          <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[calc(var(--r)*0.4)] bg-accent text-[17px] font-black leading-none text-accent-fg">
+      <aside className="group/side fixed bottom-4 left-4 top-4 z-40 hidden w-[236px] flex-col overflow-hidden rounded-big border border-line bg-glass py-5 shadow-[var(--shadow)] backdrop-blur-2xl md:flex">
+        <Link href="/" aria-label="KADR — на главную" className="mx-3 mb-7 flex h-12 items-center gap-3 rounded-ctl px-2">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[calc(var(--r)*0.4)] bg-accent text-[18px] font-black leading-none text-accent-fg">
             К
           </span>
-          <span className="whitespace-nowrap text-[17px] font-black tracking-[0.18em] opacity-0 transition-opacity group-focus-within/side:opacity-100 group-hover/side:opacity-100">
-            KADR
-          </span>
+          <span className="whitespace-nowrap text-[18px] font-bold tracking-[0.26em] text-fg">KADR</span>
         </Link>
 
         <nav aria-label="Основная навигация" className="flex flex-1 flex-col gap-1 px-3">
@@ -93,31 +91,30 @@ export default function Shell({ children }: { children: ReactNode }) {
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex h-12 items-center gap-3.5 rounded-ctl px-[13px] text-[14.5px] font-semibold transition-colors ${
-                  active ? "bg-accent text-accent-fg" : "text-fg2 hover:bg-surface2 hover:text-fg"
+                className={`side-item relative flex h-12 items-center gap-3.5 rounded-ctl px-3 text-[14.5px] ${
+                  active
+                    ? "is-active bg-white/[0.08] font-semibold text-fg"
+                    : "font-medium text-fg2 hover:bg-white/[0.04] hover:text-fg"
                 }`}
               >
-                <Icon size={20} className="shrink-0" strokeWidth={active ? 2.4 : 2} />
-                <span className="whitespace-nowrap opacity-0 transition-opacity group-focus-within/side:opacity-100 group-hover/side:opacity-100">
-                  {label}
-                </span>
+                {active && <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-accent" aria-hidden="true" />}
+                <Icon size={20} className="shrink-0" strokeWidth={active ? 2.2 : 1.9} />
+                <span className="whitespace-nowrap">{label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="mx-3 mt-3 flex h-11 items-center gap-3 overflow-hidden rounded-ctl border border-line px-[18px] text-[12px] text-fg3">
+        <div className="mx-3 mt-3 flex h-11 items-center gap-3 overflow-hidden rounded-ctl border border-line px-4 text-[12px] text-fg3">
           <span className="h-2 w-2 shrink-0 rounded-full bg-ok shadow-[0_0_0_3px_color-mix(in_srgb,var(--ok)_25%,transparent)]" />
-          <span className="whitespace-nowrap font-mono uppercase tracking-wider opacity-0 transition-opacity group-focus-within/side:opacity-100 group-hover/side:opacity-100">
-            Локально
-          </span>
+          <span className="whitespace-nowrap font-mono uppercase tracking-wider">Локально · KADR</span>
         </div>
       </aside>
 
-      <div className="md:pl-[104px]">
+      <div className="md:pl-[268px]">
         {/* Верхняя панель */}
         <header className="sticky top-0 z-30 border-b border-transparent bg-gradient-to-b from-bg via-bg/85 to-transparent">
-          <div className="mx-auto flex h-[72px] max-w-[1680px] items-center gap-3 px-4 md:px-8">
+          <div className="mx-auto flex h-[76px] max-w-[1680px] items-center gap-3 px-4 md:px-10">
             <Link href="/" className="flex items-center gap-2.5 md:hidden" aria-label="KADR">
               <span className="grid h-8 w-8 place-items-center rounded-[calc(var(--r)*0.4)] bg-accent text-lg font-black text-accent-fg">
                 К
@@ -148,7 +145,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main id="content" className="mx-auto max-w-[1680px] px-4 pb-32 md:px-8 md:pb-20">
+        <main id="content" className="mx-auto max-w-[1680px] px-4 pb-32 md:px-10 md:pb-20">
           {children}
         </main>
       </div>
