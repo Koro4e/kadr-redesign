@@ -9,7 +9,8 @@
 .ambient {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  /* -1: под контентом, но над фоном корневого элемента. С 0 перекрывал весь UI. */
+  z-index: -1;
   overflow: hidden;
   pointer-events: none;
   background: #06080c;
@@ -54,6 +55,9 @@
 body {
   background: transparent !important;
   position: relative;
+}
+html {
+  background: #06080c;
 }
 
 /* --------------------------------------------------------------------------
