@@ -49,9 +49,24 @@ type Props = {
   className?: string;
   /** сдвиг сида — чтобы кадры серий отличались друг от друга */
   shift?: number;
+  /** реальный постер/кадр из TMDB (если он есть у бэкенда KADR) */
+  src?: string | null;
+  /** описание для alt (сейчас декоративно, aria-hidden) */
+  alt?: string;
 };
 
-export default function Art({ art, variant = "wide", className = "", shift = 0 }: Props) {
+const TMDB_W500 = "https://image.tmdb.org/t/p/w500";
+const TMDB_W1280 = "https://image.tmdb.org/t/p/w1280";
+
+/** TMDB отдаёт относительный путь; собираем абсолютный URL нужного размера. */
+export function tmdbUrl(path: string | null | undefined, variant: "wide" | "poster"): string | null {
+  if (!path) return null;
+  if (/^https?:\/\//.test(path)) return path;
+  if (!path.startsWith("/")) return path;
+  return (variant === "poster" ? TMDB_W500 : TMDB_W1280) + path;
+}
+
+export default function Art({ art, variant = "wide", className = "", shift = 0, src = null }: Props) {
   const uid = useId().replace(/:/g, "");
   const poster = variant === "poster";
   const W = poster ? 400 : 1600;
@@ -289,6 +304,23 @@ export default function Art({ art, variant = "wide", className = "", shift = 0 }
       );
       break;
     }
+  }
+
+  const img = tmdbUrl(src ?? (variant === "poster" ? art.poster : art.wide), variant);
+  if (img) {
+    return (
+      <div className={`grain absolute inset-0 overflow-hidden bg-surface ${className}`} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={img}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
   }
 
   return (

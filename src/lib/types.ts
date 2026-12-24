@@ -6,12 +6,19 @@ export type ArtSpec = {
   b: number;
   c: number;
   seed: number;
+  /** реальные изображения из TMDB (если бэкенд их вернул) */
+  poster?: string | null;
+  wide?: string | null;
 };
 
 export type Kind = "movie" | "series";
 
 export type TitleDTO = {
   id: number;
+  /** настоящий id в бэкенде KADR (tmdb:movie:157336, local-title:…) */
+  realId?: string;
+  posterUrl?: string | null;
+  backdropUrl?: string | null;
   slug: string;
   name: string;
   originalName: string | null;
@@ -34,6 +41,11 @@ export type TitleDTO = {
 
 export type EpisodeDTO = {
   id: number;
+  /** настоящий id серии в бэкенде */
+  backendId?: string;
+  titleRef?: string;
+  still?: string | null;
+  titleName?: string;
   titleId: number;
   season: number;
   number: number;
@@ -46,6 +58,12 @@ export type EpisodeDTO = {
 
 export type ProgressDTO = {
   titleId: number;
+  backendTitleId?: string;
+  backendEpisodeId?: string | null;
+  season?: number | null;
+  episode?: number | null;
+  watched?: boolean;
+  itemId?: string;
   episodeId: number;
   position: number;
   duration: number;
