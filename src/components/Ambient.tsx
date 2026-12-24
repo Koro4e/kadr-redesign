@@ -1,26 +1,26 @@
 import type { ReactNode } from "react";
 
 /**
- * Ambient — живой цветной фон вместо плоского чёрного.
- * Три слоя: медленно дрейфующие аврора-пятна (чистый transform, без пересчёта градиентов),
- * сетка-подложка «плёнки» и шумовая вуаль. Всё декоративное (aria-hidden), не мешает контенту.
- * При reduced-motion анимация отключается через CSS.
+ * Ambient — спокойный «фотографический» фон вместо плоского чёрного.
+ * Никаких градиентов: три реальных кадра из TMDB лежат в глубоком расфокусе,
+ * как свет из соседнего зала. Скорость дрейфа минимальна, слой только декоративный.
  */
-export function Ambient() {
+export function Ambient({ backdrops = [] }: { backdrops?: string[] }) {
+  const [a, b, c] = [backdrops[0], backdrops[1], backdrops[2]];
   return (
     <div className="ambient" aria-hidden="true">
-      <div className="ambient__glow ambient__glow--a" />
-      <div className="ambient__glow ambient__glow--b" />
-      <div className="ambient__glow ambient__glow--c" />
-      <div className="ambient__grid" />
-      <div className="ambient__noise" />
+      {a && <span className="ambient__frame ambient__frame--a" style={{ backgroundImage: `url(${a})` }} />}
+      {b && <span className="ambient__frame ambient__frame--b" style={{ backgroundImage: `url(${b})` }} />}
+      {c && <span className="ambient__frame ambient__frame--c" style={{ backgroundImage: `url(${c})` }} />}
+      <span className="ambient__veil" />
+      <span className="ambient__grain" />
     </div>
   );
 }
 
 /**
- * Glass — «жидкое стекло»: многослойная поверхность с бликом, внутренним светом и кромкой.
- * Пропс `tone` управляет насыщенностью; `interactive` добавляет реакцию на наведение.
+ * Glass — «жидкое стекло»: поверхность с бликом, внутренним светом и кромкой.
+ * `tone`: thin | regular | thick.
  */
 export function Glass({
   children,
