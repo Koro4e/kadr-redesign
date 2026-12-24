@@ -1,19 +1,16 @@
 import type { ReactNode } from "react";
 
 /**
- * Ambient — спокойный «фотографический» фон вместо плоского чёрного.
- * Никаких градиентов: три реальных кадра из TMDB лежат в глубоком расфокусе,
- * как свет из соседнего зала. Скорость дрейфа минимальна, слой только декоративный.
+ * Ambient — строгий монохромный «зал ожидания»: глубокий графит + один спокойный
+ * источник холодного света сверху (как от киноэкрана). Никаких цветных кадров
+ * и градиентных радуг: только нейтральные тона, плёночное зерно и мягкая виньетка.
  */
-export function Ambient({ backdrops = [] }: { backdrops?: string[] }) {
-  const [a, b, c] = [backdrops[0], backdrops[1], backdrops[2]];
+export function Ambient() {
   return (
     <div className="ambient" aria-hidden="true">
-      {a && <span className="ambient__frame ambient__frame--a" style={{ backgroundImage: `url(${a})` }} />}
-      {b && <span className="ambient__frame ambient__frame--b" style={{ backgroundImage: `url(${b})` }} />}
-      {c && <span className="ambient__frame ambient__frame--c" style={{ backgroundImage: `url(${c})` }} />}
-      <span className="ambient__veil" />
+      <span className="ambient__beam" />
       <span className="ambient__grain" />
+      <span className="ambient__vignette" />
     </div>
   );
 }

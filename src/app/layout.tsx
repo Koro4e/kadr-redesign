@@ -27,10 +27,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   let settings = DEFAULT_SETTINGS;
   let titles: TitleDTO[] = [];
   let saved: number[] = [];
-  let backdrops: string[] = [];
   try {
     [settings, titles, saved] = await Promise.all([getSettings(), getTitles(), getSavedIds()]);
-    backdrops = [...new Set(titles.map((t) => t.art?.wide).filter(Boolean) as string[])].slice(0, 3);
   } catch {
     // БД недоступна — показываем оболочку с настройками по умолчанию
   }
@@ -44,7 +42,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       suppressHydrationWarning
     >
       <body>
-        <Ambient backdrops={backdrops} />
+        <Ambient />
         <AppProvider initialSettings={settings} titles={titles} initialSaved={saved}>
           <Shell>{children}</Shell>
         </AppProvider>
