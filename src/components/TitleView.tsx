@@ -10,6 +10,7 @@ import Rail, { RailItem } from "./Rail";
 import SourceSheet from "./SourceSheet";
 import { diffDays, fmtDate, fmtRuntime, fmtTime } from "@/lib/format";
 import type { EpisodeDTO, ProgressDTO, SourceDTO, TitleDTO } from "@/lib/types";
+import { ParallaxArt } from "./TitleVeil";
 
 export default function TitleView({
   title,
@@ -73,9 +74,11 @@ export default function TitleView({
     <div className="pt-1">
       {/* Досье */}
       <section className="relative isolate overflow-hidden rounded-big border border-line bg-surface">
-        <div className="anim-art absolute inset-0">
-          <Art art={title.art} variant="wide" />
-        </div>
+        <ParallaxArt>
+          <div className="anim-art absolute inset-0">
+            <Art art={title.art} variant="wide" />
+          </div>
+        </ParallaxArt>
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
 

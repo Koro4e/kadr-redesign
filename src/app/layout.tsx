@@ -3,8 +3,10 @@ import type { ReactNode } from "react";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
+import "./effects.css";
 import AppProvider from "@/components/AppProvider";
 import Shell from "@/components/Shell";
+import { Ambient } from "@/components/Ambient";
 import { getSavedIds, getSettings, getTitles } from "@/lib/data";
 import { DEFAULT_SETTINGS, type TitleDTO } from "@/lib/types";
 
@@ -40,6 +42,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       suppressHydrationWarning
     >
       <body>
+        <Ambient />
         <AppProvider initialSettings={settings} titles={titles} initialSaved={saved}>
           <Shell>{children}</Shell>
         </AppProvider>
