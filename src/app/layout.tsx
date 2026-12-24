@@ -1,0 +1,49 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/jetbrains-mono";
+import "./globals.css";
+import AppProvider from "@/components/AppProvider";
+import Shell from "@/components/Shell";
+import { getSavedIds, getSettings, getTitles } from "@/lib/data";
+import { DEFAULT_SETTINGS, type TitleDTO } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "KADR — личный кинозал",
+  description: "Домашний медиацентр: фильмы, сериалы, расписание и плеер в одном месте.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#08090b",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  let settings = DEFAULT_SETTINGS;
+  let titles: TitleDTO[] = [];
+  let saved: number[] = [];
+  try {
+    [settings, titles, saved] = await Promise.all([getSettings(), getTitles(), getSavedIds()]);
+  } catch {
+    // БД недоступна — показываем оболочку с настройками по умолчанию
+  }
+
+  return (
+    <html
+      lang="ru"
+      data-theme={settings.theme}
+      data-density={settings.density}
+      data-motion={settings.reduceMotion ? "reduced" : "full"}
+      suppressHydrationWarning
+    >
+      <body>
+        <AppProvider initialSettings={settings} titles={titles} initialSaved={saved}>
+          <Shell>{children}</Shell>
+        </AppProvider>
+      </body>
+    </html>
+  );
+}
