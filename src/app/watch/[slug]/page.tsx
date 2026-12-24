@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+﻿import { notFound } from "next/navigation";
 import Player from "@/components/Player";
 import { getEpisodes, getProgress, getSettings, getSources, getTitleBySlug } from "@/lib/data";
 import { diffDays } from "@/lib/format";
@@ -36,7 +36,7 @@ export default async function WatchPage({
     title.kind === "series"
       ? (released.find((e) => e.id === epId) ?? released[0] ?? null)
       : null;
-  if (title.kind === "series" && !episode) notFound();
+  // у удалённых TMDB-тайтлов может не быть эпизодов — плеер покажет экран «источник недоступен»
 
   const idx = episode ? released.findIndex((e) => e.id === episode.id) : -1;
   const prev = idx > 0 ? released[idx - 1] : null;

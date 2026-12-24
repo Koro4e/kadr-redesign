@@ -256,8 +256,12 @@ export async function getTitleBySlug(slug: string): Promise<TitleDTO | null> {
     const j = await apiGet<{ title?: RawTitle }>(`/api/titles/${encodeURIComponent(id)}`);
     if (j.title) return withNum(toTitle(j.title));
   } catch (e) {
-    if (e instanceof BackendError && e.status === 404) return null;
-    throw e;
+    if (!(e instanceof BackendError && e.status === 404)) throw e;
+  }
+  // `/api/titles/{id}` знает только локальные тайтлы; TMDB-записи берём из каталога целиком.
+  if (id.startsWith("tmdb:")) {
+    const titles = await getTitles();
+    return titles.find((t) => t.realId === id) ?? null;
   }
   return null;
 }
